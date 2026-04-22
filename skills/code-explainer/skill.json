@@ -1,0 +1,17 @@
+{
+  "name": "code-explainer",
+  "version": "1.0.0",
+  "description": "Reads a source code file and writes a plain-English EXPLANATION.md alongside it.",
+  "author": "skill-runner",
+  "tags": ["documentation", "code", "explanation"],
+  "inputs": {
+    "filePath": { "type": "string", "description": "Absolute path to the source file", "required": true },
+    "language": { "type": "string", "description": "Programming language hint (e.g. typescript, python)", "required": false }
+  },
+  "outputs": {
+    "explanationPath": { "type": "string", "description": "Path to the written EXPLANATION.md" },
+    "summary":         { "type": "string", "description": "One-sentence summary of the file" }
+  },
+  "tools": ["filesystem"],
+  "minRiskLevel": "low"
+}

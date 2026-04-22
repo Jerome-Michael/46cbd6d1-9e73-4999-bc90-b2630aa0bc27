@@ -1,0 +1,21 @@
+{
+  "name": "skill-runner",
+  "version": "1.0.0",
+  "description": "A CLI tool for installing and running folder-based agent skills locally.",
+  "bin": {
+    "skill": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "start": "node dist/cli.js"
+  },
+  "dependencies": {
+    "commander": "^11.0.0",
+    "tsx": "^4.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "knowledge-retrieval",
+  "version": "1.0.0",
+  "description": "Search a local folder of markdown/text files and return relevant chunks for a given query.",
+  "author": "skill-runner",
+  "tags": ["knowledge", "search", "rag"],
+  "inputs": {
+    "query":  { "type": "string",  "description": "The search query", "required": true },
+    "folder": { "type": "string",  "description": "Absolute path to folder to search", "required": true },
+    "topK":   { "type": "number",  "description": "Max results to return", "required": false }
+  },
+  "outputs": {
+    "results": { "type": "array", "description": "Array of { file, excerpt, score } objects" }
+  },
+  "tools": ["filesystem"],
+  "minRiskLevel": "low"
+}
