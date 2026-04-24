@@ -17,9 +17,39 @@ skill install ./skills/knowledge-retrieval
 skill install ./skills/code-explainer
 skill list
 skill info knowledge-retrieval
-skill run knowledge-retrieval --input '{"query":"auth","folder":"./docs"}'
+skill run knowledge-retrieval --input '{"query":"how to authenticate","folder":"./docs","topK":3}'
 skill run code-explainer --input '{"filePath":"./src/cli.ts"}'
 ```
+
+### Inputs are type-checked
+
+`skill run` validates each input against the declared type in `skill.json`
+(`string`, `number`, `boolean`, `array`, `object`) and reports every violation
+before invoking the skill.
+
+### Risk gating
+
+Every skill declares a `minRiskLevel`. By default, only `low`-risk skills run
+without acknowledgement. To run a `medium` or `high` risk skill, pass the flag
+explicitly:
+
+```bash
+skill run some-risky-skill --allow-risk high --input '{...}'
+```
+
+### Tests
+
+```bash
+npm test
+```
+
+Runs the validator edge-case suite and an end-to-end install+run test using
+Node's built-in test runner.
+
+### Registry location
+
+The registry lives in `~/.skill-runner/` by default. Override it (e.g. for
+tests or sandboxes) via the `SKILL_RUNNER_HOME` environment variable.
 
 ## Skill Structure
 

@@ -3,7 +3,10 @@ import * as os from "os";
 import * as path from "path";
 import { RegistryEntry } from "../types";
 
-export const REGISTRY_DIR = path.join(os.homedir(), ".skill-runner");
+export const REGISTRY_DIR =
+  process.env.SKILL_RUNNER_HOME && process.env.SKILL_RUNNER_HOME.trim() !== ""
+    ? path.resolve(process.env.SKILL_RUNNER_HOME)
+    : path.join(os.homedir(), ".skill-runner");
 export const SKILLS_DIR = path.join(REGISTRY_DIR, "skills");
 export const REGISTRY_FILE = path.join(REGISTRY_DIR, "registry.json");
 

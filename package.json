@@ -8,7 +8,9 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsx src/cli.ts",
-    "start": "node dist/cli.js"
+    "start": "node dist/cli.js",
+    "pretest": "tsc",
+    "test": "node --import tsx --test tests/validator.test.ts tests/e2e.test.ts"
   },
   "dependencies": {
     "commander": "^11.0.0",

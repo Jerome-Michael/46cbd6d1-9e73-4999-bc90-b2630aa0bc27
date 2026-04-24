@@ -18,6 +18,8 @@ const REQUIRED_METADATA_FIELDS = [
   "minRiskLevel",
 ] as const;
 
+const ALLOWED_TOOLS = new Set(["filesystem", "shell", "http"]);
+
 export function validateSkill(skillPath: string): ValidationResult {
   const errors: string[] = [];
   const absolutePath = path.resolve(skillPath);
@@ -53,6 +55,16 @@ export function validateSkill(skillPath: string): ValidationResult {
       }
       if (metadata.tools && !Array.isArray(metadata.tools)) {
         errors.push("skill.json tools must be an array");
+      } else if (Array.isArray(metadata.tools)) {
+        for (const tool of metadata.tools) {
+          if (typeof tool !== "string" || !ALLOWED_TOOLS.has(tool)) {
+            errors.push(
+              `skill.json tools contains unknown tool "${tool}"; allowed: ${Array.from(
+                ALLOWED_TOOLS
+              ).join(", ")}`
+            );
+          }
+        }
       }
     } catch (err) {
       errors.push(`skill.json is not valid JSON: ${(err as Error).message}`);

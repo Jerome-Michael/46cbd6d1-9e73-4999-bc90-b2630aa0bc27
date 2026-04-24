@@ -1,0 +1,18 @@
+Troubleshooting
+
+Common issues and resolutions.
+
+1. 401 Unauthorized
+   Your bearer token is missing or expired. Fetch a new one via /auth/refresh.
+
+2. 429 Too Many Requests
+   You have exceeded the rate limit. Wait for the window to reset or upgrade
+   your plan to raise the cap.
+
+3. 500 Internal Server Error
+   Something went wrong on our side. Retry with exponential backoff. If the
+   error persists, include the request-id header in your support ticket.
+
+4. Connection refused during deployment
+   The target environment may still be warming up. Wait 30 seconds and retry.
+   If the problem persists, check the rollback procedure in deployment docs.
